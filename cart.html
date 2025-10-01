@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سلة التسوق - K-Tech Store</title>
+    
+    <!-- CSS Framework -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts (Arabic) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'arabic': ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary': '#1a73e8',
+                        'secondary': '#f8f9fa',
+                        'accent': '#ff6b35',
+                        'dark': '#2d3748',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-arabic bg-gray-50 text-gray-800" dir="rtl">
+    
+    <!-- Navigation Header -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-primary">
+                        <i class="fas fa-bolt mr-2"></i>
+                        K-Tech Store
+                    </a>
+                </div>
+                
+                <!-- Search Bar -->
+                <div class="hidden md:flex flex-1 max-w-md mx-8">
+                    <div class="relative w-full">
+                        <input type="text" 
+                               id="searchInput"
+                               placeholder="ابحث عن المنتجات..."
+                               class="w-full py-2 px-4 pr-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        <button class="absolute right-3 top-1/2 transform -translate-y-1/2">
+                            <i class="fas fa-search text-gray-400"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Navigation Links -->
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <a href="index.html" class="text-gray-700 hover:text-primary font-medium">الرئيسية</a>
+                    <a href="products.html" class="text-gray-700 hover:text-primary font-medium">المنتجات</a>
+                    <a href="cart.html" class="relative text-primary hover:text-blue-700">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span id="cartCount" class="absolute -top-2 -right-2 bg-accent text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="bg-white border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <nav class="flex">
+                <a href="index.html" class="text-gray-500 hover:text-primary">الرئيسية</a>
+                <span class="mx-2 text-gray-400">/</span>
+                <span class="text-gray-900 font-medium">سلة التسوق</span>
+            </nav>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <h1 class="text-3xl font-bold text-gray-900 mb-8">سلة التسوق</h1>
+        
+        <!-- Empty Cart -->
+        <div id="emptyCart" class="hidden text-center py-16">
+            <i class="fas fa-shopping-cart text-6xl text-gray-300 mb-6"></i>
+            <h2 class="text-2xl font-semibold text-gray-600 mb-4">سلة التسوق فارغة</h2>
+            <p class="text-gray-500 mb-8">لا توجد منتجات في سلة التسوق حالياً</p>
+            <a href="products.html" class="bg-primary hover:bg-blue-700 text-white px-8 py-3 rounded-lg text-lg font-semibold">
+                تسوق الآن
+            </a>
+        </div>
+
+        <!-- Cart Content -->
+        <div id="cartContent" class="hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- Cart Items -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white rounded-lg shadow-md">
+                        <div class="p-6 border-b border-gray-200">
+                            <div class="flex justify-between items-center">
+                                <h2 class="text-xl font-semibold">المنتجات (<span id="cartItemsCount">0</span>)</h2>
+                                <button onclick="cartPage.clearCart()" 
+                                        class="text-red-600 hover:text-red-700 font-medium">
+                                    <i class="fas fa-trash ml-2"></i>
+                                    إفراغ السلة
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div id="cartItems" class="divide-y divide-gray-200">
+                            <!-- Cart items will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Order Summary -->
+                <div class="lg:col-span-1">
+                    <div class="bg-white rounded-lg shadow-md sticky top-24">
+                        <div class="p-6 border-b border-gray-200">
+                            <h2 class="text-xl font-semibold">ملخص الطلب</h2>
+                        </div>
+                        
+                        <div class="p-6 space-y-4">
+                            <div class="flex justify-between">
+                                <span>المجموع الفرعي:</span>
+                                <span id="subtotal" class="font-medium">0 جنيه</span>
+                            </div>
+                            
+                            <div class="flex justify-between">
+                                <span>رسوم الشحن:</span>
+                                <span id="shipping" class="font-medium">مجاني</span>
+                            </div>
+                            
+                            <div class="flex justify-between">
+                                <span>ضريبة القيمة المضافة:</span>
+                                <span id="tax" class="font-medium">0 جنيه</span>
+                            </div>
+                            
+                            <hr class="my-4">
+                            
+                            <div class="flex justify-between text-lg font-bold">
+                                <span>الإجمالي:</span>
+                                <span id="total" class="text-primary">0 جنيه</span>
+                            </div>
+                            
+                            <!-- Promo Code -->
+                            <div class="mt-6">
+                                <div class="flex">
+                                    <input type="text" 
+                                           id="promoCode" 
+                                           placeholder="كود الخصم"
+                                           class="flex-1 px-3 py-2 border border-gray-300 rounded-r-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                                    <button onclick="cartPage.applyPromoCode()" 
+                                            class="px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-l-lg border border-gray-300 border-r-0">
+                                        تطبيق
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <button onclick="cartPage.proceedToCheckout()" 
+                                    class="w-full bg-primary hover:bg-blue-700 text-white py-3 px-6 rounded-lg font-semibold text-lg mt-6">
+                                <i class="fas fa-credit-card ml-2"></i>
+                                إتمام الطلب
+                            </button>
+                            
+                            <a href="products.html" 
+                               class="block w-full text-center bg-gray-200 hover:bg-gray-300 text-gray-700 py-3 px-6 rounded-lg font-medium">
+                                <i class="fas fa-arrow-right ml-2"></i>
+                                متابعة التسوق
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Checkout Modal -->
+        <div id="checkoutModal" class="hidden fixed inset-0 z-50 overflow-y-auto">
+            <div class="modal-backdrop flex items-center justify-center min-h-screen px-4">
+                <div class="modal-content bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-screen overflow-y-auto">
+                    <div class="p-6 border-b border-gray-200">
+                        <div class="flex justify-between items-center">
+                            <h2 class="text-2xl font-bold">إتمام الطلب</h2>
+                            <button onclick="cartPage.closeCheckoutModal()" 
+                                    class="text-gray-400 hover:text-gray-600">
+                                <i class="fas fa-times text-xl"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <form id="checkoutForm" class="p-6 space-y-6">
+                        <!-- Customer Information -->
+                        <div>
+                            <h3 class="text-lg font-semibold mb-4">معلومات العميل</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">الاسم الكامل *</label>
+                                    <input type="text" 
+                                           name="name" 
+                                           required 
+                                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">البريد الإلكتروني *</label>
+                                    <input type="email" 
+                                           name="email" 
+                                           required 
+                                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">رقم الهاتف *</label>
+                                    <input type="tel" 
+                                           name="phone" 
+                                           required 
+                                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">المدينة *</label>
+                                    <input type="text" 
+                                           name="city" 
+                                           required 
+                                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary">
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <label class="block text-sm font-medium mb-2">العنوان التفصيلي *</label>
+                                <textarea name="address" 
+                                          rows="3" 
+                                          required 
+                                          class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary"></textarea>
+                            </div>
+                        </div>
+                        
+                        <!-- Payment Method -->
+                        <div>
+                            <h3 class="text-lg font-semibold mb-4">طريقة الدفع</h3>
+                            <div class="space-y-3">
+                                <label class="flex items-center p-4 border border-gray-300 rounded-lg cursor-pointer hover:border-primary">
+                                    <input type="radio" 
+                                           name="payment_method" 
+                                           value="نقدي عند الاستلام" 
+                                           checked 
+                                           class="ml-3">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-money-bill-wave text-green-600 text-xl ml-3"></i>
+                                        <div>
+                                            <div class="font-medium">الدفع نقداً عند الاستلام</div>
+                                            <div class="text-sm text-gray-500">ادفع عند وصول الطلب</div>
+                                        </div>
+                                    </div>
+                                </label>
+                                
+                                <label class="flex items-center p-4 border border-gray-300 rounded-lg cursor-pointer hover:border-primary">
+                                    <input type="radio" 
+                                           name="payment_method" 
+                                           value="بطاقة ائتمان" 
+                                           class="ml-3">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-credit-card text-blue-600 text-xl ml-3"></i>
+                                        <div>
+                                            <div class="font-medium">بطاقة ائتمان</div>
+                                            <div class="text-sm text-gray-500">فيزا، ماستركارد</div>
+                                        </div>
+                                    </div>
+                                </label>
+                                
+                                <label class="flex items-center p-4 border border-gray-300 rounded-lg cursor-pointer hover:border-primary">
+                                    <input type="radio" 
+                                           name="payment_method" 
+                                           value="حوالة بنكية" 
+                                           class="ml-3">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-university text-purple-600 text-xl ml-3"></i>
+                                        <div>
+                                            <div class="font-medium">حوالة بنكية</div>
+                                            <div class="text-sm text-gray-500">تحويل إلى حساب البنك</div>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Order Notes -->
+                        <div>
+                            <label class="block text-sm font-medium mb-2">ملاحظات إضافية (اختياري)</label>
+                            <textarea name="notes" 
+                                      rows="3" 
+                                      placeholder="أي تعليمات خاصة للتوصيل..."
+                                      class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary"></textarea>
+                        </div>
+                        
+                        <!-- Order Summary -->
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold mb-3">ملخص الطلب النهائي</h4>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between">
+                                    <span>المجموع الفرعي:</span>
+                                    <span id="checkoutSubtotal">0 جنيه</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>الشحن:</span>
+                                    <span id="checkoutShipping">مجاني</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>الضريبة:</span>
+                                    <span id="checkoutTax">0 جنيه</span>
+                                </div>
+                                <hr>
+                                <div class="flex justify-between font-bold text-lg">
+                                    <span>الإجمالي:</span>
+                                    <span id="checkoutTotal" class="text-primary">0 جنيه</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex space-x-4 space-x-reverse">
+                            <button type="button" 
+                                    onclick="cartPage.closeCheckoutModal()" 
+                                    class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-700 py-3 px-6 rounded-lg font-medium">
+                                إلغاء
+                            </button>
+                            <button type="submit" 
+                                    class="flex-1 bg-primary hover:bg-blue-700 text-white py-3 px-6 rounded-lg font-semibold">
+                                تأكيد الطلب
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">K-Tech Store</h3>
+                    <p class="text-gray-300 mb-4">متجر التكنولوجيا الرائد في المنطقة</p>
+                    <div class="flex space-x-4 space-x-reverse">
+                        <i class="fab fa-facebook text-2xl hover:text-blue-400 cursor-pointer"></i>
+                        <i class="fab fa-twitter text-2xl hover:text-blue-400 cursor-pointer"></i>
+                        <i class="fab fa-instagram text-2xl hover:text-pink-400 cursor-pointer"></i>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="index.html" class="hover:text-white">الرئيسية</a></li>
+                        <li><a href="products.html" class="hover:text-white">المنتجات</a></li>
+                        <li><a href="#" class="hover:text-white">من نحن</a></li>
+                        <li><a href="#" class="hover:text-white">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">خدمة العملاء</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#" class="hover:text-white">سياسة الإرجاع</a></li>
+                        <li><a href="#" class="hover:text-white">الشحن والتوصيل</a></li>
+                        <li><a href="#" class="hover:text-white">الأسئلة الشائعة</a></li>
+                        <li><a href="#" class="hover:text-white">الدعم الفني</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">معلومات الاتصال</h4>
+                    <div class="space-y-2 text-gray-300">
+                        <p><i class="fas fa-phone mr-2"></i> +20 100 123 4567</p>
+                        <p><i class="fas fa-envelope mr-2"></i> info@k-tech.com</p>
+                        <p><i class="fas fa-map-marker-alt mr-2"></i> القاهرة، مصر</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-600 mt-8 pt-8 text-center text-gray-300">
+                <p>&copy; 2024 K-Tech Store. جميع الحقوق محفوظة. تطوير: كريم سعيد</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

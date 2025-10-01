@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-Tech Store - متجر التكنولوجيا الرائد</title>
+    
+    <!-- CSS Framework -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts (Arabic) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'arabic': ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary': '#1a73e8',
+                        'secondary': '#f8f9fa',
+                        'accent': '#ff6b35',
+                        'dark': '#2d3748',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-arabic bg-gray-50 text-gray-800" dir="rtl">
+    
+    <!-- Navigation Header -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold text-primary">
+                        <i class="fas fa-bolt mr-2"></i>
+                        K-Tech Store
+                    </h1>
+                </div>
+                
+                <!-- Search Bar -->
+                <div class="hidden md:flex flex-1 max-w-md mx-8">
+                    <div class="relative w-full">
+                        <input type="text" 
+                               id="searchInput"
+                               placeholder="ابحث عن المنتجات..."
+                               class="w-full py-2 px-4 pr-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        <button class="absolute right-3 top-1/2 transform -translate-y-1/2">
+                            <i class="fas fa-search text-gray-400"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Navigation Links -->
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <a href="index.html" class="text-primary hover:text-blue-700 font-medium">الرئيسية</a>
+                    <a href="products.html" class="text-gray-700 hover:text-primary font-medium">المنتجات</a>
+                    <a href="cart.html" class="relative text-gray-700 hover:text-primary">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span id="cartCount" class="absolute -top-2 -right-2 bg-accent text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-primary to-blue-600 text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl md:text-6xl font-bold mb-6">
+                مرحباً بك في K-Tech Store
+            </h2>
+            <p class="text-xl md:text-2xl mb-8 opacity-90">
+                أحدث التقنيات وأفضل الأسعار في مكان واحد
+            </p>
+            <a href="products.html" 
+               class="inline-block bg-accent hover:bg-orange-600 text-white px-8 py-3 rounded-lg text-lg font-semibold transition-colors duration-300">
+                تسوق الآن
+            </a>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h3 class="text-3xl font-bold text-center mb-12 text-dark">تسوق حسب الفئة</h3>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+                <div class="category-card bg-gray-50 p-6 rounded-lg text-center hover:shadow-lg transition-shadow cursor-pointer" data-category="هواتف ذكية">
+                    <i class="fas fa-mobile-alt text-4xl text-primary mb-4"></i>
+                    <h4 class="font-semibold">هواتف ذكية</h4>
+                </div>
+                <div class="category-card bg-gray-50 p-6 rounded-lg text-center hover:shadow-lg transition-shadow cursor-pointer" data-category="أجهزة كمبيوتر">
+                    <i class="fas fa-laptop text-4xl text-primary mb-4"></i>
+                    <h4 class="font-semibold">أجهزة كمبيوتر</h4>
+                </div>
+                <div class="category-card bg-gray-50 p-6 rounded-lg text-center hover:shadow-lg transition-shadow cursor-pointer" data-category="إكسسوارات">
+                    <i class="fas fa-headphones text-4xl text-primary mb-4"></i>
+                    <h4 class="font-semibold">إكسسوارات</h4>
+                </div>
+                <div class="category-card bg-gray-50 p-6 rounded-lg text-center hover:shadow-lg transition-shadow cursor-pointer" data-category="أجهزة صوتية">
+                    <i class="fas fa-volume-up text-4xl text-primary mb-4"></i>
+                    <h4 class="font-semibold">أجهزة صوتية</h4>
+                </div>
+                <div class="category-card bg-gray-50 p-6 rounded-lg text-center hover:shadow-lg transition-shadow cursor-pointer" data-category="كاميرات">
+                    <i class="fas fa-camera text-4xl text-primary mb-4"></i>
+                    <h4 class="font-semibold">كاميرات</h4>
+                </div>
+                <div class="category-card bg-gray-50 p-6 rounded-lg text-center hover:shadow-lg transition-shadow cursor-pointer" data-category="أجهزة منزلية ذكية">
+                    <i class="fas fa-home text-4xl text-primary mb-4"></i>
+                    <h4 class="font-semibold">منزل ذكي</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center mb-12">
+                <h3 class="text-3xl font-bold text-dark">المنتجات المميزة</h3>
+                <a href="products.html" class="text-primary hover:text-blue-700 font-medium">عرض الكل</a>
+            </div>
+            
+            <div id="featuredProducts" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Products will be loaded here via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offers Banner -->
+    <section class="py-16 bg-gradient-to-r from-accent to-red-500 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h3 class="text-3xl font-bold mb-4">عروض خاصة</h3>
+            <p class="text-xl mb-8">خصومات تصل إلى 40% على منتجات مختارة</p>
+            <a href="products.html?sale=true" 
+               class="inline-block bg-white text-accent hover:bg-gray-100 px-8 py-3 rounded-lg text-lg font-semibold transition-colors duration-300">
+                تسوق العروض
+            </a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <i class="fas fa-shipping-fast text-4xl text-primary mb-4"></i>
+                    <h4 class="text-xl font-semibold mb-2">شحن سريع</h4>
+                    <p class="text-gray-600">توصيل مجاني للطلبات أكثر من 500 جنيه</p>
+                </div>
+                <div class="text-center">
+                    <i class="fas fa-shield-alt text-4xl text-primary mb-4"></i>
+                    <h4 class="text-xl font-semibold mb-2">ضمان الجودة</h4>
+                    <p class="text-gray-600">ضمان على جميع المنتجات لمدة عامين</p>
+                </div>
+                <div class="text-center">
+                    <i class="fas fa-headset text-4xl text-primary mb-4"></i>
+                    <h4 class="text-xl font-semibold mb-2">دعم 24/7</h4>
+                    <p class="text-gray-600">خدمة عملاء متاحة على مدار الساعة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">K-Tech Store</h3>
+                    <p class="text-gray-300 mb-4">متجر التكنولوجيا الرائد في المنطقة</p>
+                    <div class="flex space-x-4 space-x-reverse">
+                        <i class="fab fa-facebook text-2xl hover:text-blue-400 cursor-pointer"></i>
+                        <i class="fab fa-twitter text-2xl hover:text-blue-400 cursor-pointer"></i>
+                        <i class="fab fa-instagram text-2xl hover:text-pink-400 cursor-pointer"></i>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="index.html" class="hover:text-white">الرئيسية</a></li>
+                        <li><a href="products.html" class="hover:text-white">المنتجات</a></li>
+                        <li><a href="#" class="hover:text-white">من نحن</a></li>
+                        <li><a href="#" class="hover:text-white">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">خدمة العملاء</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#" class="hover:text-white">سياسة الإرجاع</a></li>
+                        <li><a href="#" class="hover:text-white">الشحن والتوصيل</a></li>
+                        <li><a href="#" class="hover:text-white">الأسئلة الشائعة</a></li>
+                        <li><a href="#" class="hover:text-white">الدعم الفني</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">معلومات الاتصال</h4>
+                    <div class="space-y-2 text-gray-300">
+                        <p><i class="fas fa-phone mr-2"></i> +20 100 123 4567</p>
+                        <p><i class="fas fa-envelope mr-2"></i> info@k-tech.com</p>
+                        <p><i class="fas fa-map-marker-alt mr-2"></i> القاهرة، مصر</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-600 mt-8 pt-8 text-center text-gray-300">
+                <p>&copy; 2024 K-Tech Store. جميع الحقوق محفوظة. تطوير: كريم سعيد</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+</html>

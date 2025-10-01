@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل المنتج - K-Tech Store</title>
+    
+    <!-- CSS Framework -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts (Arabic) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'arabic': ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary': '#1a73e8',
+                        'secondary': '#f8f9fa',
+                        'accent': '#ff6b35',
+                        'dark': '#2d3748',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-arabic bg-gray-50 text-gray-800" dir="rtl">
+    
+    <!-- Navigation Header -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-primary">
+                        <i class="fas fa-bolt mr-2"></i>
+                        K-Tech Store
+                    </a>
+                </div>
+                
+                <!-- Search Bar -->
+                <div class="hidden md:flex flex-1 max-w-md mx-8">
+                    <div class="relative w-full">
+                        <input type="text" 
+                               id="searchInput"
+                               placeholder="ابحث عن المنتجات..."
+                               class="w-full py-2 px-4 pr-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        <button class="absolute right-3 top-1/2 transform -translate-y-1/2">
+                            <i class="fas fa-search text-gray-400"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Navigation Links -->
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <a href="index.html" class="text-gray-700 hover:text-primary font-medium">الرئيسية</a>
+                    <a href="products.html" class="text-gray-700 hover:text-primary font-medium">المنتجات</a>
+                    <a href="cart.html" class="relative text-gray-700 hover:text-primary">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span id="cartCount" class="absolute -top-2 -right-2 bg-accent text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="bg-white border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <nav class="flex" id="breadcrumb">
+                <a href="index.html" class="text-gray-500 hover:text-primary">الرئيسية</a>
+                <span class="mx-2 text-gray-400">/</span>
+                <a href="products.html" class="text-gray-500 hover:text-primary">المنتجات</a>
+                <span class="mx-2 text-gray-400">/</span>
+                <span class="text-gray-900 font-medium" id="productBreadcrumb">جاري التحميل...</span>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="text-center py-16">
+        <div class="loading mx-auto"></div>
+        <p class="text-gray-500 mt-2">جاري تحميل تفاصيل المنتج...</p>
+    </div>
+
+    <!-- Product Not Found -->
+    <div id="productNotFound" class="hidden text-center py-16">
+        <i class="fas fa-exclamation-triangle text-6xl text-red-400 mb-4"></i>
+        <h2 class="text-2xl font-bold text-gray-800 mb-2">المنتج غير موجود</h2>
+        <p class="text-gray-600 mb-8">عذراً، المنتج المطلوب غير متاح حالياً</p>
+        <a href="products.html" class="bg-primary hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium">
+            تصفح المنتجات الأخرى
+        </a>
+    </div>
+
+    <!-- Product Details -->
+    <div id="productDetails" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            
+            <!-- Product Images -->
+            <div class="space-y-4">
+                <!-- Main Image -->
+                <div class="relative">
+                    <img id="mainImage" 
+                         src="" 
+                         alt="" 
+                         class="w-full h-96 object-cover rounded-lg shadow-lg">
+                    
+                    <!-- Sale Badge -->
+                    <div id="saleBadge" class="hidden sale-badge absolute top-4 left-4 bg-red-500 text-white px-4 py-2 rounded-lg font-bold text-lg">
+                    </div>
+                    
+                    <!-- Wishlist Button -->
+                    <button id="wishlistBtn" 
+                            onclick="productPage.toggleWishlist()" 
+                            class="absolute top-4 right-4 bg-white rounded-full p-3 shadow-lg wishlist-heart text-gray-400 hover:text-red-500">
+                        <i class="fas fa-heart text-xl"></i>
+                    </button>
+                </div>
+                
+                <!-- Thumbnail Gallery -->
+                <div id="thumbnailGallery" class="flex space-x-2 space-x-reverse overflow-x-auto">
+                    <!-- Thumbnails will be populated here -->
+                </div>
+            </div>
+            
+            <!-- Product Info -->
+            <div class="space-y-6">
+                
+                <!-- Product Title & Brand -->
+                <div>
+                    <p id="productBrand" class="text-gray-600 text-lg mb-2"></p>
+                    <h1 id="productName" class="text-3xl font-bold text-gray-900 mb-4"></h1>
+                    
+                    <!-- Rating -->
+                    <div class="flex items-center mb-4">
+                        <div id="productRating" class="rating-stars flex text-yellow-400 text-lg">
+                        </div>
+                        <span id="reviewsCount" class="text-gray-500 mr-2"></span>
+                    </div>
+                </div>
+                
+                <!-- Price -->
+                <div class="border-t border-b border-gray-200 py-6">
+                    <div class="flex items-center space-x-4 space-x-reverse">
+                        <span id="productPrice" class="text-4xl font-bold text-primary"></span>
+                        <span id="originalPrice" class="hidden text-2xl text-gray-500 line-through price-original"></span>
+                        <span id="discountPercent" class="hidden bg-red-100 text-red-600 px-3 py-1 rounded-full text-sm font-bold"></span>
+                    </div>
+                    <p class="text-sm text-gray-500 mt-2">شامل ضريبة القيمة المضافة</p>
+                </div>
+                
+                <!-- Stock Status -->
+                <div id="stockStatus" class="flex items-center">
+                    <i class="fas fa-check-circle text-green-500 ml-2"></i>
+                    <span class="text-green-600 font-medium">متوفر في المخزون</span>
+                </div>
+                
+                <!-- Quantity Selector -->
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <label class="text-gray-700 font-medium">الكمية:</label>
+                    <div class="flex border border-gray-300 rounded-lg overflow-hidden">
+                        <button onclick="productPage.decreaseQuantity()" 
+                                class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <input id="quantityInput" 
+                               type="number" 
+                               value="1" 
+                               min="1" 
+                               class="w-16 text-center border-0 focus:ring-0">
+                        <button onclick="productPage.increaseQuantity()" 
+                                class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="space-y-4">
+                    <button id="addToCartBtn" 
+                            onclick="productPage.addToCart()" 
+                            class="w-full bg-primary hover:bg-blue-700 text-white py-4 px-6 rounded-lg text-lg font-semibold transition-colors">
+                        <i class="fas fa-shopping-cart ml-2"></i>
+                        أضف إلى السلة
+                    </button>
+                    
+                    <button onclick="productPage.buyNow()" 
+                            class="w-full bg-accent hover:bg-orange-600 text-white py-4 px-6 rounded-lg text-lg font-semibold transition-colors">
+                        <i class="fas fa-bolt ml-2"></i>
+                        اشتري الآن
+                    </button>
+                </div>
+                
+                <!-- Features -->
+                <div class="bg-gray-50 rounded-lg p-6">
+                    <h3 class="font-semibold mb-4">مميزات الخدمة</h3>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-center">
+                            <i class="fas fa-shipping-fast text-primary ml-3"></i>
+                            شحن مجاني للطلبات أكثر من 500 جنيه
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-undo-alt text-primary ml-3"></i>
+                            إمكانية الإرجاع خلال 14 يوم
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-shield-alt text-primary ml-3"></i>
+                            ضمان الجودة لمدة سنتين
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-headset text-primary ml-3"></i>
+                            دعم فني 24/7
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Product Tabs -->
+        <div class="mt-16">
+            <div class="border-b border-gray-200">
+                <nav class="flex space-x-8 space-x-reverse">
+                    <button class="tab-btn active py-2 px-1 border-b-2 border-primary text-primary font-medium" 
+                            data-tab="description">
+                        الوصف
+                    </button>
+                    <button class="tab-btn py-2 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700" 
+                            data-tab="specifications">
+                        المواصفات
+                    </button>
+                    <button class="tab-btn py-2 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700" 
+                            data-tab="reviews">
+                        التقييمات
+                    </button>
+                </nav>
+            </div>
+            
+            <div class="mt-8">
+                <!-- Description Tab -->
+                <div id="descriptionTab" class="tab-content">
+                    <div class="prose prose-lg max-w-none">
+                        <div id="productDescription" class="text-gray-700 leading-relaxed">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Specifications Tab -->
+                <div id="specificationsTab" class="tab-content hidden">
+                    <div class="bg-white rounded-lg border border-gray-200">
+                        <div id="productSpecifications" class="p-6">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Reviews Tab -->
+                <div id="reviewsTab" class="tab-content hidden">
+                    <div class="space-y-6">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xl font-semibold">تقييمات العملاء</h3>
+                            <button class="bg-primary hover:bg-blue-700 text-white px-4 py-2 rounded-lg">
+                                اكتب تقييماً
+                            </button>
+                        </div>
+                        
+                        <div id="reviewsList" class="space-y-4">
+                            <p class="text-gray-500 text-center py-8">لا توجد تقييمات بعد</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Related Products -->
+        <div class="mt-16">
+            <h3 class="text-2xl font-bold mb-8">منتجات ذات صلة</h3>
+            <div id="relatedProducts" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Related products will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">K-Tech Store</h3>
+                    <p class="text-gray-300 mb-4">متجر التكنولوجيا الرائد في المنطقة</p>
+                    <div class="flex space-x-4 space-x-reverse">
+                        <i class="fab fa-facebook text-2xl hover:text-blue-400 cursor-pointer"></i>
+                        <i class="fab fa-twitter text-2xl hover:text-blue-400 cursor-pointer"></i>
+                        <i class="fab fa-instagram text-2xl hover:text-pink-400 cursor-pointer"></i>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="index.html" class="hover:text-white">الرئيسية</a></li>
+                        <li><a href="products.html" class="hover:text-white">المنتجات</a></li>
+                        <li><a href="#" class="hover:text-white">من نحن</a></li>
+                        <li><a href="#" class="hover:text-white">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">خدمة العملاء</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#" class="hover:text-white">سياسة الإرجاع</a></li>
+                        <li><a href="#" class="hover:text-white">الشحن والتوصيل</a></li>
+                        <li><a href="#" class="hover:text-white">الأسئلة الشائعة</a></li>
+                        <li><a href="#" class="hover:text-white">الدعم الفني</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">معلومات الاتصال</h4>
+                    <div class="space-y-2 text-gray-300">
+                        <p><i class="fas fa-phone mr-2"></i> +20 100 123 4567</p>
+                        <p><i class="fas fa-envelope mr-2"></i> info@k-tech.com</p>
+                        <p><i class="fas fa-map-marker-alt mr-2"></i> القاهرة، مصر</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-600 mt-8 pt-8 text-center text-gray-300">
+                <p>&copy; 2024 K-Tech Store. جميع الحقوق محفوظة. تطوير: كريم سعيد</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    <script src="js/product.js"></script>
+</body>
+</html>
